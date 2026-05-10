@@ -1,6 +1,7 @@
 import os
 import sys
 import argparse
+import time
 from dotenv import load_dotenv
 from fpdf import FPDF
 from .scraper import Scraper
@@ -56,13 +57,22 @@ def main():
         
     print(f"Starting scraper for: {url} (max {args.max_pages} pages)")
     
+    overall_start_time = time.perf_counter()
+    
     scraper = Scraper(url, max_pages=args.max_pages)
     all_contents = scraper.run()
+    
+    overall_end_time = time.perf_counter()
+    total_elapsed = overall_end_time - overall_start_time
+    minutes = int(total_elapsed // 60)
+    seconds = int(total_elapsed % 60)
     
     if not all_contents:
         print("No content found.")
         return
 
+    print(f"\nScraping completed! Total pages processed: {scraper.page_count}")
+    print(f"Total time: {minutes}m {seconds}s")
     print("\nSaving results...")
     
     md_path = "output/contents.md"

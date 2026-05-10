@@ -13,6 +13,7 @@ class Scraper:
         self.to_visit = [base_url]
         self.all_content = []
         self.max_pages = max_pages
+        self.page_count = 0
 
     def is_internal(self, url):
         parsed = urlparse(url)
@@ -23,7 +24,8 @@ class Scraper:
             return
         
         self.visited_urls.add(url)
-        print(f"Scraping: {url}...", end="", flush=True)
+        self.page_count += 1
+        print(f"Scraping [{self.page_count}]: {url} ", end="", flush=True)
         
         start_time = time.perf_counter()
         
@@ -99,7 +101,7 @@ class Scraper:
 
         end_time = time.perf_counter()
         elapsed = end_time - start_time
-        print(f" Done ({elapsed:.3f}s)")
+        print(f" ... Done ({elapsed:.3f}s)")
 
     def run(self):
         while self.to_visit and len(self.visited_urls) < self.max_pages:
