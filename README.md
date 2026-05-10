@@ -62,6 +62,21 @@ uv run webscrap https://example.com --max-pages 20
 ## 📁 Output
 
 Scraped results are saved to the `output/` directory:
+
+### Output Example
+During execution, you will see output like this in your terminal:
+```text
+Starting scraper for: https://example.com (max 5 pages)
+Scraping [1]: https://example.com  ... Done (1.317s)
+Scraping [2]: https://example.com/about  ... Done (0.769s)
+
+Scraping completed! Total pages processed: 2
+Total time: 0m 4s
+
+Saving results...
+Markdown saved to: output/contents.md
+PDF saved to: output/contents.pdf
+```
 - `output/contents.md`: Cleaned markdown text, ideal for RAG pipelines.
 - `output/contents.pdf`: PDF version of the scraped content.
 
